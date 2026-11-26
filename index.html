@@ -12,6 +12,21 @@
   <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="icon" href="icons/icon-192.png" type="image/png">
   <link rel="stylesheet" href="css/style.css">
+  <!-- Aplica tema e skin salvos antes da primeira pintura (evita "piscar" as cores padrão) -->
+  <script>
+    (function () {
+      var root = document.documentElement;
+      try {
+        var theme = localStorage.getItem("calc-theme");
+        var skin = localStorage.getItem("calc-skin");
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+        }
+        root.setAttribute("data-theme", theme);
+        if (skin) root.setAttribute("data-skin", skin);
+      } catch (error) { /* storage bloqueado: o script.js resolve */ }
+    })();
+  </script>
   <script src="js/script.js" defer></script>
 </head>
 <body>
@@ -25,6 +40,9 @@
         </button>
         <button type="button" class="toolbar__btn" id="history-open" aria-label="Histórico" aria-haspopup="dialog">
           <span aria-hidden="true">🕘</span>
+        </button>
+        <button type="button" class="toolbar__btn" id="skins-open" aria-label="Cores" aria-haspopup="dialog">
+          <span aria-hidden="true">🎨</span>
         </button>
         <!-- Apagar um dígito: fica na barra superior porque o grid 4x5 não tem espaço para ele -->
         <button type="button" class="toolbar__btn toolbar__btn--delete" data-action="delete" aria-label="Apagar">⌫</button>
@@ -76,6 +94,47 @@
     <ul class="history__list" id="history-list"></ul>
     <p class="history__empty" id="history-empty">Nenhuma operação ainda.</p>
     <button type="button" class="history__clear" id="history-clear">Limpar histórico</button>
+  </dialog>
+
+  <!-- Seletor de skins de cores -->
+  <dialog class="skins" id="skins" aria-labelledby="skins-title">
+    <div class="skins__header">
+      <h2 id="skins-title" class="skins__title">Cores</h2>
+      <button type="button" class="skins__close" id="skins-close">Fechar</button>
+    </div>
+    <fieldset class="skins__list" id="skins-list">
+      <legend class="visually-hidden">Escolha uma skin de cores</legend>
+      <label class="skins__option" data-skin="classico">
+        <input type="radio" name="skin" value="classico">
+        <span class="skins__preview" aria-hidden="true"><span class="skins__dot"></span><span class="skins__dot skins__dot--action"></span><span class="skins__dot skins__dot--operator"></span></span>
+        <span class="skins__name">Clássico</span>
+      </label>
+      <label class="skins__option" data-skin="oceano">
+        <input type="radio" name="skin" value="oceano">
+        <span class="skins__preview" aria-hidden="true"><span class="skins__dot"></span><span class="skins__dot skins__dot--action"></span><span class="skins__dot skins__dot--operator"></span></span>
+        <span class="skins__name">Oceano</span>
+      </label>
+      <label class="skins__option" data-skin="menta">
+        <input type="radio" name="skin" value="menta">
+        <span class="skins__preview" aria-hidden="true"><span class="skins__dot"></span><span class="skins__dot skins__dot--action"></span><span class="skins__dot skins__dot--operator"></span></span>
+        <span class="skins__name">Menta</span>
+      </label>
+      <label class="skins__option" data-skin="uva">
+        <input type="radio" name="skin" value="uva">
+        <span class="skins__preview" aria-hidden="true"><span class="skins__dot"></span><span class="skins__dot skins__dot--action"></span><span class="skins__dot skins__dot--operator"></span></span>
+        <span class="skins__name">Uva</span>
+      </label>
+      <label class="skins__option" data-skin="sakura">
+        <input type="radio" name="skin" value="sakura">
+        <span class="skins__preview" aria-hidden="true"><span class="skins__dot"></span><span class="skins__dot skins__dot--action"></span><span class="skins__dot skins__dot--operator"></span></span>
+        <span class="skins__name">Sakura</span>
+      </label>
+      <label class="skins__option" data-skin="grafite">
+        <input type="radio" name="skin" value="grafite">
+        <span class="skins__preview" aria-hidden="true"><span class="skins__dot"></span><span class="skins__dot skins__dot--action"></span><span class="skins__dot skins__dot--operator"></span></span>
+        <span class="skins__name">Grafite</span>
+      </label>
+    </fieldset>
   </dialog>
 </body>
 </html>

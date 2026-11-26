@@ -22,6 +22,16 @@ button {
   cursor: pointer;
 }
 
+/* Esconde visualmente, mas mantém para leitores de tela */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
 /* ---------- 2. Variáveis (tema escuro = padrão) ---------- */
 :root {
   --bg: #121212;
@@ -81,6 +91,162 @@ button {
     --shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.15);
     color-scheme: light;
   }
+}
+
+/* ---------- 3.1 Skins de cores ----------
+   Cada skin redefine as cores das teclas e das superfícies, com uma versão
+   para o tema escuro e outra para o claro. O texto (--text, --key-text) vem do tema.
+   O atributo data-skin fica no <html>; as amostras do seletor também usam
+   data-skin, então cada uma mostra as cores da própria skin. */
+
+/* Clássico (laranja) — mesmas cores do tema padrão */
+[data-skin="classico"] {
+  --bg: #121212;
+  --surface: #1c1c1e;
+  --display-bg: #0b0b0c;
+  --key-number: #2b2b2f;
+  --key-action: #4a4a52;
+  --key-operator: #ff9f0a;
+  --key-equals: #ff9f0a;
+  --key-operator-text: #000000;
+  --focus: #5ac8fa;
+}
+[data-theme="light"][data-skin="classico"],
+[data-theme="light"] [data-skin="classico"] {
+  --bg: #e9e9ee;
+  --surface: #ffffff;
+  --display-bg: #f2f2f4;
+  --key-number: #e4e4e8;
+  --key-action: #c4c4cc;
+  --key-operator: #ff9f0a;
+  --key-equals: #ff9f0a;
+  --key-operator-text: #000000;
+  --focus: #0060df;
+}
+
+/* Oceano (azul) */
+[data-skin="oceano"] {
+  --bg: #0b1320;
+  --surface: #111c2e;
+  --display-bg: #08101b;
+  --key-number: #1b2a40;
+  --key-action: #2c4060;
+  --key-operator: #3b9eff;
+  --key-equals: #3b9eff;
+  --key-operator-text: #04121f;
+  --focus: #ffd60a;
+}
+[data-theme="light"][data-skin="oceano"],
+[data-theme="light"] [data-skin="oceano"] {
+  --bg: #e3ebf5;
+  --surface: #ffffff;
+  --display-bg: #eef3f9;
+  --key-number: #dde6f1;
+  --key-action: #bccbdf;
+  --key-operator: #0a66d6;
+  --key-equals: #0a66d6;
+  --key-operator-text: #ffffff;
+  --focus: #b45309;
+}
+
+/* Menta (verde) */
+[data-skin="menta"] {
+  --bg: #0c1512;
+  --surface: #121f1a;
+  --display-bg: #08100d;
+  --key-number: #1a2c25;
+  --key-action: #2b4539;
+  --key-operator: #30d158;
+  --key-equals: #30d158;
+  --key-operator-text: #00210b;
+  --focus: #5ac8fa;
+}
+[data-theme="light"][data-skin="menta"],
+[data-theme="light"] [data-skin="menta"] {
+  --bg: #e2efe8;
+  --surface: #ffffff;
+  --display-bg: #eef6f1;
+  --key-number: #ddebe3;
+  --key-action: #bcd5c8;
+  --key-operator: #1a7f3c;
+  --key-equals: #1a7f3c;
+  --key-operator-text: #ffffff;
+  --focus: #0060df;
+}
+
+/* Uva (roxo) */
+[data-skin="uva"] {
+  --bg: #120d1d;
+  --surface: #1a1328;
+  --display-bg: #0c0814;
+  --key-number: #261c3a;
+  --key-action: #3b2d57;
+  --key-operator: #bf5af2;
+  --key-equals: #bf5af2;
+  --key-operator-text: #1a0026;
+  --focus: #5ac8fa;
+}
+[data-theme="light"][data-skin="uva"],
+[data-theme="light"] [data-skin="uva"] {
+  --bg: #ece6f5;
+  --surface: #ffffff;
+  --display-bg: #f4f0fa;
+  --key-number: #e8e0f3;
+  --key-action: #cdbfe3;
+  --key-operator: #7b2cbf;
+  --key-equals: #7b2cbf;
+  --key-operator-text: #ffffff;
+  --focus: #0060df;
+}
+
+/* Sakura (rosa) */
+[data-skin="sakura"] {
+  --bg: #1a0f14;
+  --surface: #24141c;
+  --display-bg: #12090d;
+  --key-number: #33202a;
+  --key-action: #4d3040;
+  --key-operator: #ff6b9d;
+  --key-equals: #ff6b9d;
+  --key-operator-text: #2a0012;
+  --focus: #5ac8fa;
+}
+[data-theme="light"][data-skin="sakura"],
+[data-theme="light"] [data-skin="sakura"] {
+  --bg: #f7e6ec;
+  --surface: #ffffff;
+  --display-bg: #fbf0f4;
+  --key-number: #f3e0e7;
+  --key-action: #e2c2ce;
+  --key-operator: #c2185b;
+  --key-equals: #c2185b;
+  --key-operator-text: #ffffff;
+  --focus: #0060df;
+}
+
+/* Grafite (monocromático) */
+[data-skin="grafite"] {
+  --bg: #0a0a0a;
+  --surface: #161616;
+  --display-bg: #000000;
+  --key-number: #262626;
+  --key-action: #3a3a3a;
+  --key-operator: #f5f5f5;
+  --key-equals: #f5f5f5;
+  --key-operator-text: #000000;
+  --focus: #5ac8fa;
+}
+[data-theme="light"][data-skin="grafite"],
+[data-theme="light"] [data-skin="grafite"] {
+  --bg: #ececec;
+  --surface: #ffffff;
+  --display-bg: #f5f5f5;
+  --key-number: #eaeaea;
+  --key-action: #cfcfcf;
+  --key-operator: #1a1a1a;
+  --key-equals: #1a1a1a;
+  --key-operator-text: #ffffff;
+  --focus: #0060df;
 }
 
 /* ---------- 4. Corpo da página ---------- */
@@ -235,6 +401,7 @@ main {
 .keys__btn:focus-visible,
 .toolbar__btn:focus-visible,
 .history button:focus-visible,
+.skins button:focus-visible,
 .display__current:focus-visible {
   outline: 3px solid var(--focus);
   outline-offset: 2px;
@@ -320,6 +487,107 @@ main {
 
 .history__empty { color: var(--text-muted); text-align: center; }
 .history__empty[hidden] { display: none; }
+
+/* ---------- 6.1 Seletor de skins ---------- */
+.skins {
+  width: min(100% - 2 * var(--gap), 22rem);
+  max-height: calc(100dvh - 2 * var(--gap));
+  margin: auto;
+  padding: 1rem;
+  border: 0;
+  border-radius: 1.5rem;
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow);
+  overflow-y: auto;
+}
+
+.skins::backdrop { background: var(--overlay); }
+
+.skins__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.skins__title { font-size: 1.25rem; }
+
+.skins__close {
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border-radius: 999px;
+  background: var(--key-action);
+  color: var(--key-text);
+}
+
+.skins__list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+/* Cada opção recebe data-skin, então usa as cores da própria skin */
+.skins__option {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 0.5rem;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  outline: 3px solid transparent;
+  outline-offset: 2px;
+  cursor: pointer;
+  transition: transform 100ms;
+}
+
+.skins__option:active { transform: scale(0.97); }
+
+/* O radio fica invisível por cima da opção inteira (continua acessível por teclado) */
+.skins__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.skins__option:has(input:checked) { outline-color: var(--key-operator); }
+.skins__option:has(input:focus-visible) { outline-color: var(--focus); }
+
+.skins__preview {
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  border-radius: 999px;
+  background: var(--surface);
+}
+
+.skins__dot {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-radius: 50%;
+  background: var(--key-number);
+}
+
+.skins__dot--action { background: var(--key-action); }
+.skins__dot--operator { background: var(--key-operator); }
+
+.skins__name { font-size: 0.95rem; }
+
+/* Indicador de seleção que não depende só da cor */
+.skins__option:has(input:checked) .skins__name::after { content: " ✓"; }
+
+@media (orientation: landscape) and (max-height: 500px) {
+  .skins { width: min(100% - 2 * var(--gap), 32rem); }
+  .skins__list { grid-template-columns: repeat(3, 1fr); }
+}
 
 /* ---------- 7. Tablet e desktop (>= 481px) ---------- */
 @media (min-width: 481px) {

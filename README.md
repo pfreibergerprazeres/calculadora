@@ -13,6 +13,7 @@ Calculadora web responsiva (mobile-first) feita com **HTML, CSS e JavaScript pur
 - Precisão decimal (`0,1 + 0,2 = 0,3`), separador de milhar pt-BR e notação científica
 - Tratamento de divisão por zero
 - Teclado físico, tema claro/escuro (salvo no navegador) e histórico das últimas 10 operações
+- 6 skins de cores (Clássico, Oceano, Menta, Uva, Sakura, Grafite), cada uma com versão clara e escura — botão 🎨
 - Copiar resultado (clique duplo ou toque longo no display)
 - Acessível (aria-labels, foco visível, contraste AA) e instalável como PWA (funciona offline)
 

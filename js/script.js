@@ -14,6 +14,9 @@
   const SYMBOLS = { add: "+", subtract: "−", multiply: "×", divide: "÷" };
   const THEME_KEY = "calc-theme";
   const HISTORY_KEY = "calc-history";
+  const SKIN_KEY = "calc-skin";
+  const SKINS = ["classico", "oceano", "menta", "uva", "sakura", "grafite"];
+  const DEFAULT_SKIN = "classico";
 
   // ---------- Elementos do DOM ----------
   const displayBox = document.getElementById("display");
@@ -31,6 +34,11 @@
   const historyClearBtn = document.getElementById("history-clear");
   const historyList = document.getElementById("history-list");
   const historyEmpty = document.getElementById("history-empty");
+
+  const skinsDialog = document.getElementById("skins");
+  const skinsOpenBtn = document.getElementById("skins-open");
+  const skinsCloseBtn = document.getElementById("skins-close");
+  const skinsList = document.getElementById("skins-list");
 
   const numberFormat = new Intl.NumberFormat("pt-BR", { maximumFractionDigits: 20 });
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -325,7 +333,7 @@
 
   document.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
-    if (historyDialog.open) return;
+    if (historyDialog.open || skinsDialog.open) return;
     if (event.target.closest && event.target.closest(".toolbar__btn:not(.toolbar__btn--delete)")) return;
 
     let selector = KEY_SELECTORS[event.key];
@@ -375,12 +383,16 @@
 
   // ---------- Tema ----------
   const themeMeta = document.querySelector("meta[name='theme-color']");
-  const THEME_COLORS = { dark: "#121212", light: "#e9e9ee" };
+  /** A cor da barra do navegador acompanha o fundo atual (tema + skin). */
+  function updateThemeColor() {
+    const bg = getComputedStyle(document.documentElement).getPropertyValue("--bg").trim();
+    if (themeMeta && bg) themeMeta.setAttribute("content", bg);
+  }
 
   function applyTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
     themeBtn.firstElementChild.textContent = theme === "dark" ? "🌙" : "☀️";
-    if (themeMeta) themeMeta.setAttribute("content", THEME_COLORS[theme]);
+    updateThemeColor();
   }
 
   function initTheme() {
@@ -395,6 +407,36 @@
     applyTheme(next);
     try { localStorage.setItem(THEME_KEY, next); } catch (error) { /* ignora */ }
   });
+
+  // ---------- Skins de cores ----------
+  function applySkin(skin) {
+    if (!SKINS.includes(skin)) skin = DEFAULT_SKIN;
+    document.documentElement.setAttribute("data-skin", skin);
+    const input = skinsList.querySelector("input[value='" + skin + "']");
+    if (input) input.checked = true;
+    updateThemeColor();
+  }
+
+  function initSkin() {
+    let saved = null;
+    try { saved = localStorage.getItem(SKIN_KEY); } catch (error) { /* storage bloqueado */ }
+    applySkin(saved);
+  }
+
+  // Trocar a opção já aplica a skin (prévia ao vivo) e salva a escolha
+  skinsList.addEventListener("change", (event) => {
+    const skin = event.target.value;
+    applySkin(skin);
+    try { localStorage.setItem(SKIN_KEY, skin); } catch (error) { /* ignora */ }
+  });
+
+  skinsOpenBtn.addEventListener("click", () => {
+    skinsDialog.showModal();
+    const checked = skinsList.querySelector("input:checked");
+    (checked || skinsCloseBtn).focus();
+  });
+  skinsCloseBtn.addEventListener("click", () => skinsDialog.close());
+  skinsDialog.addEventListener("close", () => skinsOpenBtn.focus()); // também cobre o Esc
 
   // ---------- Histórico ----------
   function loadHistory() {
@@ -477,6 +519,7 @@
 
   // ---------- Inicialização ----------
   initTheme();
+  initSkin();
   loadHistory();
   renderHistory();
   updateDisplay();

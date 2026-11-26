@@ -42,3 +42,27 @@ Resultados dos casos de lógica obtidos executando o `script.js` real no Edge (e
 | Tecla ação | 8,78 | 10,89 |
 | Operador (preto sobre laranja) | 10,22 | 10,22 |
 | Texto / superfície | 17,01 | 18,88 |
+
+## Skins de cores
+
+| # | Teste | Esperado | Status |
+|---|---|---|---|
+| 28 | Botão 🎨 abre o seletor | Diálogo "Cores" com 6 opções, foco na skin atual | Pendente |
+| 29 | Escolher uma skin | Cores mudam na hora (prévia ao vivo) | Pendente |
+| 30 | Recarregar a página | Skin escolhida persiste, sem "piscar" o laranja | Pendente |
+| 31 | Alternar tema com skin ativa | Skin troca para a sua versão clara/escura | Pendente |
+| 32 | Setas no seletor / Esc | Setas trocam a skin; Esc fecha e o foco volta ao 🎨 | Pendente |
+| 33 | Digitar números com o seletor aberto | Calculadora não recebe as teclas | Pendente |
+
+### Contraste das skins (WCAG AA ≥ 4.5:1)
+
+Calculado a partir das cores do `style.css`. Formato: escuro / claro.
+
+| Skin | Texto / display | Secundário / display | Tecla número | Tecla ação | Operador |
+|---|---|---|---|---|---|
+| Clássico | 19,67 / 16,89 | 7,68 / 6,61 | 14,10 / 14,89 | 8,78 / 10,89 | 10,22 / 10,22 |
+| Oceano | 19,09 / 16,93 | 7,45 / 6,63 | 14,46 / 14,98 | 10,45 / 11,46 | 6,77 / 5,41 |
+| Menta | 19,26 / 17,16 | 7,52 / 6,72 | 14,68 / 15,35 | 10,43 / 12,13 | 8,50 / 5,07 |
+| Uva | 19,80 / 16,81 | 7,73 / 6,58 | 16,04 / 14,74 | 12,36 / 10,93 | 5,56 / 7,11 |
+| Sakura | 19,62 / 16,97 | 7,65 / 6,64 | 15,21 / 14,95 | 11,59 / 11,55 | 7,08 / 5,87 |
+| Grafite | 21,00 / 17,32 | 8,19 / 6,78 | 15,13 / 15,70 | 11,37 / 12,12 | 19,26 / 17,40 |
